@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FBE | Federação Brasileira dos Estudantes</title>
+  <meta name="description" content="Página oficial da Federação Brasileira dos Estudantes.">
+  <style>
+    :root {
+      --fundo: #2D2D2D;
+      --cartao: #353535;
+      --campo: #404040;
+      --borda: #7A7B80;
+      --verde: #00FFBA;
+      --azul: #1237B9;
+      --amarelo: #FFCC00;
+      --texto: #FFFFFF;
+      --suave: #D6D6D8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      overflow-x: hidden;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    svg { display: block; }
+    a { color: var(--texto); }
+    a:hover { color: var(--verde); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
+    .icone {
+      width: 22px; height: 22px; flex: none;
+      fill: none; stroke: currentColor; stroke-width: 1.8;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .largura { width: min(1120px, 100% - 32px); margin-inline: auto; }
+
+    .pular { position: absolute; left: 16px; top: -80px; z-index: 10; padding: 10px 16px; background: var(--verde); color: #2D2D2D; border-radius: 10px; }
+    .pular:focus { top: 12px; }
+    .pular:hover { color: #2D2D2D; }
+
+    /* Figuras geométricas, as mesmas das páginas de cadastro e lideranças */
+    .mosaico { position: absolute; height: auto; pointer-events: none; }
+    .mosaico-topo { top: 0; right: 0; width: clamp(130px, 22vw, 300px); }
+    .mosaico-base { left: 0; bottom: 0; width: min(380px, (100vw - 660px) / 2); }
+
+    /* Menu */
+    header { position: relative; z-index: 5; padding-top: 20px; }
+    .barra {
+      position: relative;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 12px 14px 12px 22px;
+      background: var(--cartao);
+      border: 1.5px solid var(--verde);
+      border-radius: 24px;
+    }
+    .marca-menu { flex: none; }
+    .marca-menu svg { width: 96px; height: auto; }
+    nav ul { display: flex; align-items: center; gap: 26px; list-style: none; font-weight: 600; }
+    nav a { text-decoration: none; }
+    .acoes { display: flex; align-items: center; gap: 10px; }
+    .menu-botao { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; color: var(--texto); background: var(--campo); border: 1.5px solid var(--borda); border-radius: 12px; cursor: pointer; }
+
+    .botao {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      min-height: 52px; padding: 0 26px;
+      font: inherit; font-weight: 700; text-decoration: none;
+      border: 1.5px solid var(--verde); border-radius: 14px; cursor: pointer;
+    }
+    .cheio { color: #2D2D2D; background: var(--verde); }
+    .cheio:hover { color: #2D2D2D; filter: brightness(0.92); }
+    .vazado { color: var(--texto); background: var(--cartao); }
+    .acoes .botao { min-height: 44px; padding: 0 20px; }
+    .so-celular { display: none; }
+
+    /* Destaque principal */
+    .destaque {
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      min-height: max(600px, calc(100vh - 100px));
+      margin-top: 20px; padding: 64px 0 80px;
+      text-align: center;
+      border-bottom: 1.5px solid var(--verde);
+    }
+    .destaque > div { position: relative; z-index: 1; }
+    .destaque .logo { width: min(440px, 76%); height: auto; margin: 0 auto 36px; }
+    h1 { font-size: clamp(2.1rem, 5.4vw, 3.7rem); line-height: 1.12; }
+    h1 em, h2 em { font-style: normal; color: var(--verde); }
+    .destaque p { max-width: 620px; margin: 18px auto 30px; font-size: 1.15rem; color: var(--suave); }
+    .botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+
+    /* Seções */
+    section[id] { scroll-margin-top: 16px; }
+    .secao { padding: 84px 0 0; }
+    .titulo { max-width: 660px; margin: 0 auto 36px; text-align: center; }
+    h2 { font-size: clamp(1.7rem, 3.6vw, 2.35rem); line-height: 1.2; }
+    .titulo p { margin-top: 10px; color: var(--suave); }
+    h3 { font-size: 1.25rem; margin-bottom: 6px; }
+    .grade { display: grid; gap: 18px; grid-template-columns: repeat(4, 1fr); list-style: none; }
+    .grade.tres { grid-template-columns: repeat(3, 1fr); }
+    .cartao { padding: 28px 24px; background: var(--cartao); border: 1.5px solid var(--borda); border-radius: 24px; }
+    .cartao p { color: var(--suave); }
+    .selo, .numero {
+      display: flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px; margin-bottom: 18px;
+      color: var(--verde); background: var(--campo); border-radius: 14px;
+    }
+    .selo .icone { width: 28px; height: 28px; }
+    .numero { color: #2D2D2D; background: var(--verde); font-size: 1.4rem; font-weight: 700; }
+
+    .aviso { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; }
+    .aviso::before { content: ""; position: absolute; top: 0; right: 0; width: 92px; height: 92px; background: var(--cor); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+    .azul { --cor: var(--azul); }
+    .verde { --cor: var(--verde); }
+    .amarelo { --cor: var(--amarelo); }
+    .em-breve { margin-top: auto; padding-top: 18px; font-weight: 700; color: var(--verde); }
+
+    /* Nossa história */
+    .historia { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+    .historia p { margin-top: 18px; color: var(--suave); }
+    figure { overflow: hidden; background: var(--cartao); border: 1.5px solid var(--verde); border-radius: 24px; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { display: flex; flex-direction: column; padding: 16px 22px 18px; }
+    figcaption strong { font-size: 1.25rem; }
+    figcaption span { font-weight: 700; color: var(--verde); }
+    figcaption small { margin-top: 8px; font-size: 0.8rem; color: var(--suave); }
+
+    .chamada { margin-top: 36px; text-align: center; }
+
+    /* Formas abstratas Memphis + Bauhaus: uma de cada lado, no meio da seção */
+    main { container-type: inline-size; }
+    #mural, #participar, #comunidade { position: relative; }
+    .lateral {
+      position: absolute; top: calc(50% + 42px); transform: translateY(-50%);
+      width: calc(min(0.62px, ((100cqw - 100%) / 2 - 10px) / 170) * var(--l));
+      height: auto; pointer-events: none;
+    }
+    .lateral.esq { left: calc(50% - 50cqw); }
+    .lateral.dir { right: calc(50% - 50cqw); }
+    /* abre espaço nas margens para os desenhos; no celular não há margem, então ficam ocultos */
+    @media (min-width: 768px) { #mural, #participar, #comunidade { width: min(1120px, 100% - 168px); } }
+    @media (max-width: 767px) { .lateral { display: none; } }
+    @media (min-width: 768px) and (max-width: 899px) { .rede .botao { padding: 0 16px; } }
+
+    /* WhatsApp e Instagram */
+    .redes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .rede { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 36px 24px; border-color: var(--verde); }
+    .rede p { margin-bottom: 24px; }
+    .rede .botao { margin-top: auto; }
+    .emblema { display: flex; align-items: center; justify-content: center; width: 88px; height: 88px; margin-bottom: 20px; border-radius: 24px; }
+    .emblema svg { width: 52px; height: 52px; }
+    .whatsapp { background: #25D366; }
+    .instagram { background: linear-gradient(45deg, #FEDA75, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5); }
+
+    /* Rodapé, igual ao da tela de login */
+    footer { padding: 72px 0 24px; font-size: 0.875rem; text-align: center; }
+    .links {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      row-gap: 10px; max-width: 780px; margin: 0 auto;
+      padding-bottom: 16px; border-bottom: 1.5px solid var(--verde); font-weight: 600;
+    }
+    .links > * { display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+    .links > * + * { border-left: 1.5px solid var(--verde); }
+    .links a { text-decoration: none; }
+    .links a:hover { color: var(--verde); }
+    .links .logo-mini { width: 62px; height: auto; }
+    .direitos { margin-top: 12px; line-height: 1.6; color: var(--suave); }
+    .direitos span { display: block; }
+
+    @media (max-width: 900px) {
+      .grade, .grade.tres { grid-template-columns: repeat(2, 1fr); }
+      .historia { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 1080px) {
+      .menu-botao { display: flex; }
+      nav {
+        display: none; position: absolute; left: -1.5px; right: -1.5px; top: calc(100% + 8px);
+        padding: 8px 22px; background: var(--cartao);
+        border: 1.5px solid var(--verde); border-radius: 20px;
+      }
+      nav.aberto { display: block; }
+      nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+      nav a { display: block; padding: 11px 0; }
+    }
+    @media (max-width: 600px) {
+      .grade, .grade.tres { grid-template-columns: 1fr; }
+      .barra { padding-left: 14px; }
+      .marca-menu svg { width: 78px; }
+      .destaque { min-height: 0; padding: 104px 0 170px; }
+      .mosaico-base { width: 150px; }
+      .acoes .cadastre { display: none; }
+      .so-celular { display: block; }
+      .redes { grid-template-columns: 1fr; }
+      .destaque .logo { width: min(300px, 88%); }
+      .botoes .botao { width: 100%; }
+      .secao { padding-top: 64px; }
+      .links > * { padding: 0 10px; }
+      .links > * + * { border-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Desenhos usados pelo logo -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="rastro" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#00FFBA" stop-opacity="0"/>
+        <stop offset="1" stop-color="#00FFBA"/>
+      </linearGradient>
+      <linearGradient id="globo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#009CF5"/>
+        <stop offset="1" stop-color="#1237B9"/>
+      </linearGradient>
+      <g id="marca">
+        <rect x="100" y="78" width="402" height="459" fill="url(#rastro)"/>
+        <path fill="#00FFBA" d="M500 78H791V158H600V268H755V348H600V537H500Z"/>
+        <path fill="#00FFBA" fill-rule="evenodd" d="M808 78H1000C1090 78 1143 130 1143 205C1143 250 1122 282 1092 300C1132 317 1155 357 1155 412C1155 490 1095 537 1005 537H808ZM903 158V262H990C1025 262 1047 243 1047 210C1047 178 1025 158 990 158ZM903 342V456H995C1037 456 1061 435 1061 399C1061 364 1037 342 995 342Z"/>
+        <path fill="#00FFBA" d="M1180 78H1455V158H1274V268H1434V348H1274V456H1455V537H1180Z"/>
+        <path fill="#FFCC00" stroke="#FFCC00" stroke-width="16" stroke-linejoin="round" d="M183 310L494 96V520Z"/>
+        <path fill="#2D2D2D" d="M502 193A120 120 0 0 0 502 433Z"/>
+        <circle cx="502" cy="313" r="90" fill="url(#globo)"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="largura">
+    <div class="barra">
+      <a class="marca-menu" href="#inicio" aria-label="FBE, página inicial">
+        <svg viewBox="100 75 1360 466" aria-hidden="true"><use href="#marca"/></svg>
+      </a>
+      <nav id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#federacao">A Federação</a></li>
+          <li><a href="#mural">Mural</a></li>
+          <li><a href="#participar">Como participar</a></li>
+          <li><a href="liderancas.html">Lideranças</a></li>
+          <li><a href="#comunidade">Comunidade</a></li>
+          <li class="so-celular"><a href="cadastro.html">Cadastre-se</a></li>
+        </ul>
+      </nav>
+      <div class="acoes">
+        <a class="botao vazado cadastre" href="cadastro.html">Cadastre-se</a>
+        <a class="botao cheio" href="login.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3.5 21.5v-2c0-3 2.5-5 5.5-5h6c3 0 5.500 2 5.500 5v2z"/></svg>Entrar</a>
+        <button type="button" class="menu-botao" id="menu-botao" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="destaque" id="inicio">
+      <div class="largura">
+        <svg class="logo" viewBox="50 75 1466 622" role="img" aria-label="FBE, Federação Brasileira dos Estudantes">
+          <use href="#marca"/>
+          <rect x="52" y="573" width="1462" height="122" fill="#1237B9"/>
+          <text x="103" y="657" fill="#FFFFFF" font-size="64" font-weight="700" textLength="1362" lengthAdjust="spacingAndGlyphs">FEDERAÇÃO BRASILEIRA DOS ESTUDANTES</text>
+        </svg>
+        <h1>Representar. Formar.<br><em>Transformar.</em></h1>
+        <p>Uma nova perspectiva para o movimento estudantil brasileiro.</p>
+        <div class="botoes">
+          <a class="botao cheio" href="login.html">ACESSAR A PLATAFORMA <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
+          <a class="botao vazado" href="#federacao">Conheça a FBE</a>
+        </div>
+      </div>
+      <svg class="mosaico mosaico-topo" viewBox="0 0 300 200" aria-hidden="true"><path fill="var(--texto)" d="M200 100H100A100 100 0 0 1 200 0Z"/><rect x="200" y="0" width="100" height="100" fill="var(--amarelo)"/><path fill="var(--azul)" d="M300 100H200A100 100 0 0 0 300 200Z"/><path fill="var(--amarelo)" d="M200 200H100A100 100 0 0 1 200 100Z"/><rect x="135" y="35" width="30" height="30" fill="var(--azul)"/><rect x="40" y="120" width="40" height="40" fill="var(--texto)"/></svg>
+      <svg class="mosaico mosaico-base" viewBox="0 0 400 400" aria-hidden="true"><path fill="var(--texto)" d="M100 100H0A100 100 0 0 1 100 0Z"/><path fill="var(--amarelo)" d="M0 200H100A100 100 0 0 0 0 100Z"/><rect x="130" y="130" width="44" height="44" fill="var(--azul)"/><path fill="var(--azul)" d="M100 200H0A100 100 0 0 0 100 300Z"/><rect x="100" y="200" width="100" height="100" fill="var(--amarelo)"/><path fill="var(--texto)" d="M300 300H200A100 100 0 0 1 300 200Z"/><rect x="0" y="330" width="40" height="40" fill="var(--texto)"/><path fill="var(--azul)" d="M200 300H100A100 100 0 0 0 200 400Z"/><circle cx="250" cy="350" r="25" fill="var(--amarelo)"/><rect x="308" y="308" width="84" height="84" fill="none" stroke="var(--azul)" stroke-width="16"/><rect x="328" y="328" width="44" height="44" fill="var(--azul)"/></svg>
+    </section>
+
+    <section class="secao largura" id="federacao">
+      <div class="historia">
+        <div>
+          <h2>Conheça um pouco de <em>nossa história</em></h2>
+          <!-- Substitua os parágrafos abaixo pelo texto definitivo. -->
+          <p>Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado.</p>
+          <p>Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado.</p>
+          <p>Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado. Texto a ser editado.</p>
+        </div>
+        <figure>
+          <img src="https://iili.io/2RGNzYw4.jpg" alt="Jacó Israel, presidente da FBE, falando em um megafone" width="1080" height="1080" loading="lazy">
+          <figcaption>
+            <strong>Jacó Israel</strong>
+            <span>Presidente da FBE</span>
+            <small>Foto: © 2027 Federação Brasileira dos Estudantes. Todos os direitos reservados.</small>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="secao largura" id="mural">
+      <svg class="lateral esq" viewBox="0 16 170 178" style="--l:170" aria-hidden="true">
+        <path fill="var(--amarelo)" d="M0 20A60 60 0 0 1 0 140Z"></path>
+        <rect x="60" y="80" width="60" height="60" fill="var(--azul)"></rect>
+        <circle cx="144" cy="54" r="18" fill="none" stroke="var(--texto)" stroke-width="8"></circle>
+        <path fill="none" stroke="var(--amarelo)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M24 184L44 166L64 184L84 166L104 184"></path>
+        <rect x="128" y="168" width="20" height="20" fill="var(--texto)"></rect>
+      </svg>
+      <svg class="lateral dir" viewBox="70 16 130 210" style="--l:130" aria-hidden="true">
+        <path fill="var(--azul)" d="M200 20V100H120A80 80 0 0 1 200 20Z"></path>
+        <circle cx="86" cy="50" r="7" fill="var(--amarelo)"></circle>
+        <circle cx="86" cy="76" r="7" fill="var(--amarelo)"></circle>
+        <circle cx="86" cy="102" r="7" fill="var(--amarelo)"></circle>
+        <rect x="126" y="118" width="54" height="54" fill="none" stroke="var(--texto)" stroke-width="8"></rect>
+        <rect x="143" y="135" width="20" height="20" fill="var(--amarelo)"></rect>
+        <rect x="74" y="196" width="52" height="16" rx="8" fill="var(--azul)" transform="rotate(-25 100 204)"></rect>
+      </svg>
+      <div class="titulo">
+        <h2>Mural do <em>estudante</em></h2>
+        <p>Um só lugar para acompanhar o que acontece na FBE.</p>
+      </div>
+      <div class="grade tres">
+        <article class="cartao aviso azul">
+          <span class="selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5zM7 14l1.5 6h3L10 15.700M19.500 9.500a3.500 3.500 0 0 1 0 5"/></svg></span>
+          <h3>Comunicados</h3>
+          <p>Avisos oficiais e posicionamentos da Federação.</p>
+          <span class="em-breve">Em breve</span>
+        </article>
+        <article class="cartao aviso verde">
+          <span class="selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.500"/><path d="M3 10h18M8 2.500v5M16 2.500v5M8 15h3"/></svg></span>
+          <h3>Agenda de eventos</h3>
+          <p>Datas, locais e inscrições dos próximos encontros.</p>
+          <span class="em-breve">Em breve</span>
+        </article>
+        <article class="cartao aviso amarelo">
+          <span class="selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.500h9l5 5v14H5zM14 2.500v5h5M8.500 13h7M8.500 17h7"/></svg></span>
+          <h3>Editais e oportunidades</h3>
+          <p>Bolsas, estágios e chamadas abertas para estudantes.</p>
+          <span class="em-breve">Em breve</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao largura" id="participar">
+      <svg class="lateral esq" viewBox="0 76 136 162" style="--l:136" aria-hidden="true">
+        <path fill="var(--amarelo)" d="M0 80H76A76 76 0 0 1 0 156Z"></path>
+        <circle cx="96" cy="94" r="6" fill="var(--texto)"></circle>
+        <circle cx="118" cy="94" r="6" fill="var(--texto)"></circle>
+        <circle cx="118" cy="116" r="6" fill="var(--texto)"></circle>
+        <polygon points="94,142 132,166 94,190" fill="var(--azul)"></polygon>
+        <rect x="14" y="176" width="54" height="54" fill="none" stroke="var(--texto)" stroke-width="8"></rect>
+        <rect x="31" y="193" width="20" height="20" fill="var(--azul)"></rect>
+      </svg>
+      <svg class="lateral dir" viewBox="56 40 144 200" style="--l:144" aria-hidden="true">
+        <path fill="none" stroke="var(--azul)" stroke-width="7" stroke-linecap="round" d="M110 56Q128 38 146 56T182 56"></path>
+        <rect x="120" y="96" width="56" height="56" fill="var(--texto)"></rect>
+        <circle cx="82" cy="168" r="18" fill="none" stroke="var(--amarelo)" stroke-width="8"></circle>
+        <path fill="var(--azul)" d="M200 160V240H120A80 80 0 0 1 200 160Z"></path>
+      </svg>
+      <div class="titulo">
+        <h2>Como <em>participar</em></h2>
+      </div>
+      <ol class="grade tres">
+        <li class="cartao">
+          <span class="numero" aria-hidden="true">1</span>
+          <h3>Faça seu cadastro</h3>
+          <p><a href="cadastro.html">Crie sua conta</a> com seu nome de usuário e sua senha.</p>
+        </li>
+        <li class="cartao">
+          <span class="numero" aria-hidden="true">2</span>
+          <h3>Entre na plataforma</h3>
+          <p>Acesse sua conta com segurança, no computador ou no celular.</p>
+        </li>
+        <li class="cartao">
+          <span class="numero" aria-hidden="true">3</span>
+          <h3>Participe</h3>
+          <p>Acompanhe as novidades, inscreva-se em eventos e faça sua voz ser ouvida.</p>
+        </li>
+      </ol>
+      <div class="chamada"><a class="botao cheio" href="login.html">ACESSAR MINHA CONTA <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a></div>
+    </section>
+
+    <section class="secao largura" id="comunidade">
+      <svg class="lateral esq" viewBox="0 16 140 214" style="--l:140" aria-hidden="true">
+        <g transform="rotate(180 100 130)">
+          <path fill="none" stroke="var(--amarelo)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M96 54L114 38L132 54L150 38L168 54"></path>
+          <rect x="130" y="88" width="52" height="52" fill="none" stroke="var(--amarelo)" stroke-width="8"></rect>
+          <rect x="147" y="105" width="18" height="18" fill="var(--azul)"></rect>
+          <circle cx="86" cy="186" r="18" fill="none" stroke="var(--azul)" stroke-width="8"></circle>
+          <path fill="var(--texto)" d="M200 160V240H120A80 80 0 0 1 200 160Z"></path>
+        </g>
+      </svg>
+      <svg class="lateral dir" viewBox="70 16 130 234" style="--l:130" aria-hidden="true">
+        <path fill="var(--azul)" d="M200 20A76 76 0 0 1 124 96A76 76 0 0 1 200 20Z"></path>
+        <path fill="var(--amarelo)" d="M200 100V180H120A80 80 0 0 1 200 100Z"></path>
+        <circle cx="80" cy="48" r="6" fill="var(--amarelo)"></circle>
+        <circle cx="102" cy="48" r="6" fill="var(--amarelo)"></circle>
+        <circle cx="102" cy="70" r="6" fill="var(--amarelo)"></circle>
+        <rect x="78" y="124" width="28" height="28" fill="var(--texto)"></rect>
+        <rect x="140" y="194" width="48" height="48" fill="none" stroke="var(--azul)" stroke-width="8"></rect>
+        <rect x="155" y="209" width="18" height="18" fill="var(--texto)"></rect>
+      </svg>
+      <div class="titulo">
+        <h2>Faça parte da <em>comunidade</em></h2>
+        <p>Acompanhe a FBE de perto e converse com outros estudantes.</p>
+      </div>
+      <div class="redes">
+        <article class="cartao rede">
+          <span class="emblema whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+          <h3>Junte-se ao nosso grupo no WhatsApp</h3>
+          <p>Receba avisos e participe das conversas da Federação.</p>
+          <a class="botao cheio" href="https://chat.whatsapp.com/HOsqAJfGupl2onX4w3T0fM?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">ENTRAR NO GRUPO <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
+        </article>
+        <article class="cartao rede">
+          <span class="emblema instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>
+          <h3>Siga a FBE no Instagram</h3>
+          <p>Fotos, eventos e novidades em @fbeoficial.</p>
+          <a class="botao cheio" href="https://www.instagram.com/fbeoficial/" target="_blank" rel="noopener">SEGUIR @FBEOFICIAL <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="largura">
+    <div class="links">
+      <div><svg class="logo-mini" viewBox="100 75 1360 466" aria-hidden="true"><use href="#marca"/></svg></div>
+      <div>Federação Brasileira dos Estudantes</div>
+      <!-- Troque "#" pelos endereços das páginas de privacidade e termos. -->
+      <a href="#"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6z"/></svg>Política de Privacidade</a>
+      <a href="#"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.500h9l5 5v14H5zM14 2.500v5h5M8.500 13h7M8.500 17h7"/></svg>Termos de Uso</a>
+    </div>
+    <p class="direitos">
+      <span>© 2027 Federação Brasileira dos Estudantes. Todos os direitos reservados.</span>
+      <span>Desenvolvido por Thiago Freitas.</span>
+    </p>
+  </footer>
+
+  <script>
+    const botao = document.getElementById('menu-botao');
+    const menu = document.getElementById('menu');
+    function alternarMenu(abrir) {
+      menu.classList.toggle('aberto', abrir);
+      botao.setAttribute('aria-expanded', abrir);
+      botao.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+    }
+    botao.addEventListener('click', () => alternarMenu(!menu.classList.contains('aberto')));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) alternarMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') alternarMenu(false); });
+  </script>
+</body>
+</html>
